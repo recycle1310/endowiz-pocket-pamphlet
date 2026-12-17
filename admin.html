@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B2545" />
+  <title>ENDOWIZ 포켓 팜플렛 · 관리자</title>
+  <style>
+    :root {
+      --navy-900: #0B2545;
+      --navy-800: #13315C;
+      --blue-600: #1D6FE2;
+      --blue-700: #1558B8;
+      --blue-50: #EEF5FF;
+      --blue-100: #DCEAFE;
+      --red-600: #DC2626;
+      --red-50: #FEF2F2;
+      --emerald-700: #047857;
+      --emerald-50: #ECFDF5;
+      --amber-600: #D97706;
+      --amber-50: #FFFBEB;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-400: #94A3B8;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --bg-page: #EEF2F7;
+      --white: #FFFFFF;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(11, 37, 69, 0.08);
+      --radius-md: 14px;
+      --radius-lg: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--slate-900);
+      font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Header */
+    .admin-header {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 16px 20px;
+      box-shadow: 0 4px 16px rgba(11, 37, 69, 0.16);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-header {
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+    }
+
+    .btn-header.primary {
+      background: var(--white);
+      color: var(--navy-900);
+      border-color: var(--white);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--slate-500);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--slate-600);
+      font-weight: 600;
+    }
+
+    /* Two-column Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--slate-500);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .panel-body {
+      padding: 18px;
+    }
+
+    /* Keyword Ranking List */
+    .ranking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rank-row {
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      background: #FAFCFF;
+    }
+
+    .rank-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--slate-100);
+      color: var(--slate-700);
+    }
+
+    .rank-badge.top-1 { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+    .rank-badge.top-2 { background: #E2E8F0; color: #334155; border: 1px solid #CBD5E1; }
+    .rank-badge.top-3 { background: #FFEDD5; color: #C2410C; border: 1px solid #FED7AA; }
+
+    .rank-info {
+      min-width: 0;
+    }
+
+    .rank-kw-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .rank-kw {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy-900);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .rank-count {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--blue-600);
+      white-space: nowrap;
+    }
+
+    .rank-bar-track {
+      height: 7px;
+      background: var(--slate-100);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .rank-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue-600), #60A5FA);
+      border-radius: 999px;
+    }
+
+    .rank-meta {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+
+    .btn-xs {
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-700);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-xs:hover {
+      border-color: var(--blue-600);
+      color: var(--blue-600);
+      background: var(--blue-50);
+    }
+
+    .btn-xs.danger:hover {
+      border-color: var(--red-600);
+      color: var(--red-600);
+      background: var(--red-50);
+    }
+
+    /* Form Styles */
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--slate-700);
+      margin-bottom: 5px;
+    }
+
+    .field-req {
+      color: var(--red-600);
+      margin-left: 2px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--slate-900);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(29, 111, 226, 0.12);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.55;
+    }
+
+    .summary-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Image Upload Box */
+    .upload-box {
+      border: 1.5px dashed var(--slate-300);
+      border-radius: 12px;
+      padding: 14px;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .upload-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .file-label {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 9px;
+      background: var(--navy-900);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    .image-preview-wrap {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .image-preview-wrap.has-img {
+      display: flex;
+    }
+
+    .image-preview-thumb {
+      width: 84px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      flex-shrink: 0;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-height: 46px;
+      border: none;
+      border-radius: 11px;
+      background: var(--blue-600);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(29, 111, 226, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-700);
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 11px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Registered Items Table/Cards */
+    .manage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-700);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: var(--white);
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-item-card {
+      border: 1px solid var(--slate-200);
+      border-radius: 13px;
+      padding: 13px;
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: var(--white);
+    }
+
+    @media (max-width: 600px) {
+      .admin-item-card {
+        grid-template-columns: 60px 1fr;
+      }
+      .admin-item-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+      }
+    }
+
+    .item-thumb {
+      width: 76px;
+      height: 58px;
+      border-radius: 9px;
+      object-fit: cover;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--slate-400);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .item-thumb {
+        width: 60px;
+        height: 48px;
+      }
+    }
+
+    .item-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .cat-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--blue-50);
+      color: var(--blue-700);
+    }
+
+    .id-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+
+    .item-title {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .item-keywords {
+      font-size: 12px;
+      color: var(--slate-500);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .admin-item-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .empty-box {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--slate-500);
+      font-size: 13.5px;
+      border: 1px dashed var(--slate-300);
+      border-radius: 12px;
+      background: #FAFCFF;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.94);
+      color: var(--white);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>ENDOWIZ 포켓 팜플렛 · 관리자</h1>
+          <p>자료 · 이미지 업로드 및 최근 1개월 검색 키워드 통계</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-header" id="exportJsonBtn">JSON 내보내기</button>
+        <button type="button" class="btn-header" id="restoreDefaultBtn">기본 데이터 복원</button>
+        <a class="btn-header primary" href="index.html">사용자 화면 열기 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI 요약 -->
+    <section class="kpi-grid" aria-label="요약 지표">
+      <div class="kpi-card">
+        <div class="kpi-label">등록된 전체 자료</div>
+        <div class="kpi-value" id="kpiTotalItems">0건</div>
+        <div class="kpi-sub" id="kpiImageItems">이미지 포함 0건</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">최근 1개월 총 검색</div>
+        <div class="kpi-value" id="kpiMonthSearches">0회</div>
+        <div class="kpi-sub" id="kpiUniqueKeywords">고유 키워드 0개</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">최근 1개월 1위 키워드</div>
+        <div class="kpi-value" id="kpiTopKeyword">-</div>
+        <div class="kpi-sub" id="kpiTopKeywordCount">검색 기록 집계중</div>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- 왼쪽: 최근 1개월 많이 검색된 키워드 순위 -->
+      <section class="panel" aria-label="최근 1개월 인기 검색 키워드 순위">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">최근 1개월 인기 검색 키워드 TOP 10</h2>
+            <div class="panel-sub" id="rankingPeriodLabel">최근 30일 기준</div>
+          </div>
+          <button type="button" class="btn-xs danger" id="clearLogsBtn">검색 기록 초기화</button>
+        </div>
+        <div class="panel-body">
+          <div id="rankingContainer" class="ranking-list"></div>
+        </div>
+      </section>
+
+      <!-- 오른쪽: 자료 및 이미지 올리기 폼 -->
+      <section class="panel" id="uploadPanel" aria-label="자료 및 이미지 업로드">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="formModeTitle">새 자료 · 이미지 올리기</h2>
+            <div class="panel-sub">등록 즉시 사용자 검색 및 이미지 모아보기에 반영됩니다</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <form id="itemForm" class="form-grid">
+            <input type="hidden" id="editingId" value="" />
+
+            <div class="form-row-2">
+              <div>
+                <label class="field-label" for="inputCategory">카테고리<span class="field-req">*</span></label>
+                <select id="inputCategory" class="select" required>
+                  <option value="작동원리">작동원리</option>
+                  <option value="사용법">사용법</option>
+                  <option value="팁살균">팁살균</option>
+                  <option value="주의사항">주의사항</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="inputTitle">제목<span class="field-req">*</span></label>
+                <input id="inputTitle" class="input" type="text" placeholder="예: 엔도위즈 전용 팁 오토클레이브 살균 방법" required />
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="inputKeywords">검색 키워드 (쉼표로 구분)<span class="field-req">*</span></label>
+              <input id="inputKeywords" class="input" type="text" placeholder="예: 팁살균, 멸균, 오토클레이브, 소독" required />
+            </div>
+
+            <div>
+              <label class="field-label">핵심 요약 (최대 3줄)</label>
+              <div class="summary-inputs">
+                <input id="inputSummary1" class="input" type="text" placeholder="1. 핵심 요약 첫 번째 줄" />
+                <input id="inputSummary2" class="input" type="text" placeholder="2. 핵심 요약 두 번째 줄" />
+                <input id="inputSummary3" class="input" type="text" placeholder="3. 핵심 요약 세 번째 줄" />
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="inputDetail">상세 설명<span class="field-req">*</span></label>
+              <textarea id="inputDetail" class="textarea" placeholder="상세 설명이나 사용 순서를 입력하세요." required></textarea>
+            </div>
+
+            <div>
+              <label class="field-label">이미지 올리기 (파일 업로드 또는 URL)</label>
+              <div class="upload-box">
+                <div class="upload-controls">
+                  <label class="file-label" for="inputImageFile">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    PC/모바일 이미지 선택
+                  </label>
+                  <input id="inputImageFile" class="file-input-hidden" type="file" accept="image/*" />
+                  <span style="font-size:12px;color:#64748B;">JPG, PNG, SVG 등 (자동 최적화)</span>
+                </div>
+                <input id="inputImageUrl" class="input" type="text" placeholder="또는 이미지 URL 직접 입력 (https://...)" />
+                <div class="image-preview-wrap" id="imagePreviewWrap">
+                  <img id="imagePreviewEl" class="image-preview-thumb" alt="업로드 이미지 미리보기" />
+                  <div style="flex:1;min-width:0;">
+                    <div id="imagePreviewInfo" style="font-size:12.5px;font-weight:700;color:#0F172A;">이미지가 첨부되었습니다</div>
+                    <div style="font-size:11.5px;color:#64748B;">검색 결과 및 이미지 모아보기에 노출됩니다</div>
+                  </div>
+                  <button type="button" class="btn-xs danger" id="removeImageBtn">이미지 제거</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2" style="grid-template-columns: 1fr 1fr;">
+              <div>
+                <label class="field-label" for="inputMediaUrl">영상 · 브로슈어 링크 (선택)</label>
+                <input id="inputMediaUrl" class="input" type="text" placeholder="https://..." />
+              </div>
+              <div>
+                <label class="field-label" for="inputShareText">카톡 복사 문구 (선택)</label>
+                <input id="inputShareText" class="input" type="text" placeholder="원장님께 전달할 카톡 문구" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="submitFormBtn">자료 올리기</button>
+              <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none;">수정 취소</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- 하단: 등록된 자료 관리 -->
+    <section class="panel" aria-label="등록된 자료 관리">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">등록된 자료 관리</h2>
+          <div class="panel-sub" id="manageCountLabel">전체 0건</div>
+        </div>
+        <input id="manageFilterInput" class="input" style="max-width:260px;padding:7px 11px;" type="text" placeholder="등록 자료 내 검색..." />
+      </div>
+      <div class="panel-body">
+        <div class="manage-toolbar">
+          <div class="filter-pills" id="manageCategoryPills"></div>
+        </div>
+        <div id="manageItemList" class="item-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">저장되었습니다</div>
+
+  <script>
+    const STORAGE_KEY_FAQ = "endowiz_faq_data_v1";
+    const STORAGE_KEY_LOGS = "endowiz_search_logs_v1";
+    const ONE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
+    const CATEGORIES = ["작동원리", "사용법", "팁살균", "주의사항"];
+
+    const DEFAULT_FAQ_DATA = [
+      {
+        "id": "EW-001",
+        "category": "작동원리",
+        "title": "엔도위즈의 핵심 작동 원리가 뭔가요?",
+        "summary": [
+          "1. 고주파(RF) 미세 플라즈마 에너지로 근관 내 세균과 바이오필름을 즉각 비활성화합니다.",
+          "2. 기존 물리적 파일링·약액 세척만으로 닿기 힘든 측방 근관(Lateral canal)까지 에너지를 전달합니다.",
+          "3. 비접촉/저자극 출력 제어로 치아 조직 손상을 최소화하며 빠른 근관 소독을 돕습니다."
+        ],
+        "detail": "엔도위즈(Endowiz)는 정밀 제어된 고주파 미세 플라즈마 원리를 이용해 근관 내부의 수분 및 세척액 환경에서 활성 플라즈마 반응을 유도합니다.\n\n• 좁고 굴곡진 근관 끝단(Apical)과 상아세관 미세 틈새의 혐기성 세균까지 효과적으로 도달합니다.\n• 1회 작동 시간이 수 초 이내로 짧아 체어타임을 줄여주며, 열 손상 방지 알고리즘이 내장되어 안전합니다.",
+        "keywords": ["작동원리", "원리", "메커니즘", "어떻게돌아가", "기술", "플라즈마", "고주파", "초음파", "RF", "원리가"],
+        "imageUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230B2545'/%3E%3Cstop offset='100%25' stop-color='%231D6FE2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23bg)'/%3E%3Ccircle cx='300' cy='180' r='95' fill='rgba(255,255,255,0.1)' stroke='%2393C5FD' stroke-width='2' stroke-dasharray='6 6'/%3E%3Cpath d='M285 75h30l-8 115h-14z' fill='%23E2E8F0'/%3E%3Cpath d='M296 190h8l-4 72z' fill='%2360A5FA'/%3E%3Ccircle cx='300' cy='266' r='22' fill='rgba(96,165,250,0.45)'/%3E%3Ccircle cx='300' cy='266' r='10' fill='%23FFFFFF'/%3E%3Ctext x='300' y='334' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-size='22' font-weight='bold'%3EENDOWIZ PLASMA MECHANISM%3C/text%3E%3Ctext x='300' y='362' text-anchor='middle' fill='%23BFDBFE' font-family='sans-serif' font-size='14'%3E%EA%B3%A0%EC%A3%BC%ED%8C%8C%20%EB%AF%B8%EC%84%B8%20%ED%94%8C%EB%9D%BC%EC%A6%88%EB%A7%88%20%EA%B7%BC%EA%B4%80%20%EC%86%8C%EB%8F%85%20%EC%9B%90%EB%A6%AC%EB%8F%84%3C/text%3E%3C/svg%3E",
+        "mediaUrl": "https://example.com/endowiz-mechanism-video",
+        "shareText": "원장님, 요청하신 엔도위즈(Endowiz) 핵심 작동 원리 자료 보내드립니다.\n고주파 미세 플라즈마 방식으로 굴곡진 근관 끝단까지 빠르고 안전하게 소독할 수 있습니다. 궁금하신 점 편하게 말씀 주세요!"
+      },
+      {
+        "id": "EW-002",
+        "category": "팁살균",
+        "title": "전용 팁(Tip) 분리 및 134℃ 오토클레이브 살균·멸균 방법은?",
+        "summary": [
+          "1. 전용 토크 렌치 또는 손으로 시계 반대 방향 반 바퀴만 돌리면 2초 만에 분리됩니다.",
+          "2. 사용 후 초음파 세척기로 이물질 제거 후 멸균 파우치에 넣어 소독합니다.",
+          "3. 전용 팁과 핸드피스 슬리브 모두 134℃ 고압증기멸균(오토클레이브)이 가능합니다."
+        ],
+        "detail": "현장 스태프(치과위생사 선생님)도 별도 교육 없이 바로 위생 관리할 수 있도록 설계되었습니다.\n\n[팁 분리 및 살균 순서]\n1) 본체 전원이 꺼진 상태에서 기존 팁을 반시계 방향으로 돌려 분리합니다.\n2) 사용 후 팁은 초음파 세척기로 이물질 제거 후 134℃ 오토클레이브 멸균 파우치에 넣어 살균하세요.\n3) 멸균된 새 팁을 삽입구에 맞추고 시계 방향으로 멈출 때까지 부드럽게 체결합니다.",
+        "keywords": ["팁살균", "살균", "팁교체", "팁", "교체", "분리", "오토클레이브", "멸균", "소독", "스태프", "위생사"],
+        "imageUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23F1F5F9'/%3E%3Crect x='50' y='45' width='500' height='310' rx='20' fill='%23FFFFFF' stroke='%23CBD5E1' stroke-width='2'/%3E%3Crect x='95' y='130' width='180' height='44' rx='22' fill='%230B2545'/%3E%3Crect x='285' y='140' width='70' height='24' rx='6' fill='%231D6FE2'/%3E%3Cpath d='M355 148h125l22 4-22 4H355z' fill='%2364748B'/%3E%3Cpath d='M280 110c18-16 42-16 60 0' fill='none' stroke='%231D6FE2' stroke-width='4' stroke-linecap='round'/%3E%3Cpolygon points='343,114 333,100 347,98' fill='%231D6FE2'/%3E%3Ctext x='300' y='255' text-anchor='middle' fill='%230B2545' font-family='sans-serif' font-size='22' font-weight='bold'%3E1-STEP TIP REPLACEMENT%3C/text%3E%3Ctext x='300' y='286' text-anchor='middle' fill='%23475569' font-family='sans-serif' font-size='15'%3E2%EC%B4%88%20%ED%80%B5%20%EC%B2%B4%EA%B2%B0%20%C2%B7%20134%E2%84%83%20%EC%98%A4%ED%86%A0%ED%81%B4%EB%A0%88%EC%9D%B4%EB%B8%8C%20%EB%A9%B8%EA%B7%A0%20%EC%A7%80%EC%9B%90%3C/text%3E%3C/svg%3E",
+        "mediaUrl": "https://example.com/endowiz-tip-guide",
+        "shareText": "원장님, 엔도위즈 전용 팁 분리 및 살균·멸균 가이드 전달드립니다.\n시계 반대 방향으로 가볍게 돌려 2초 만에 분리 가능하며, 134℃ 오토클레이브 멸균을 지원해 위생 관리가 매우 간편합니다."
+      },
+      {
+        "id": "EW-003",
+        "category": "작동원리",
+        "title": "플라즈마 근관 소독 방식의 임상적 원리 및 장점은?",
+        "summary": [
+          "1. NaOCl/EDTA 세척만으로는 제거가 까다로운 E. faecalis 등 난치성 세균 감소에 강점을 보입니다.",
+          "2. 1회 내원(Single-visit) 신경치료 마무리 가능성을 높여 재내원·예약 부담을 줄여줍니다.",
+          "3. 시술 후 술후 동통(Post-operative pain) 클레임 감소에 도움을 주어 환자 만족도가 높습니다."
+        ],
+        "detail": "신경치료(근관치료)에서 가장 큰 스트레스는 재감염과 술후 통증입니다.\n\n• 기존 방식 대비 좁은 부근관(Accessory canal)까지 플라즈마 활성 전달이 가능해 잔존 세균 재증식을 억제합니다.\n• 삼출물이나 출혈이 있는 근관에서도 건조 및 소독 보조 효과가 뛰어나 크라운 보철 전 예후 안정성을 높입니다.\n• 체어타임 5~10분 단축 효과로 원장님 피로도 감소에 기여합니다.",
+        "keywords": ["임상장점", "장점", "효과", "세균", "멸균율", "통증", "술후통증", "시간단축", "안전성", "논문", "임상", "신경치료", "작동원리"],
+        "imageUrl": "",
+        "mediaUrl": "https://example.com/endowiz-clinical-brochure.pdf",
+        "shareText": "원장님, 엔도위즈 플라즈마 작동 원리 및 임상 장점 요약 자료 공유드립니다.\n난치성 세균 억제와 술후 통증 경감에 도움을 주며, 신경치료 체어타임을 단축시켜 원장님과 환자분 모두의 만족도를 높일 수 있습니다."
+      },
+      {
+        "id": "EW-004",
+        "category": "사용법",
+        "title": "엔도위즈 본체 및 전용 팁 기본 사용법 · 제품 이미지",
+        "summary": [
+          "1. 무선 펜 타입 슬림 바디로 어느 체어에서나 선 걸림 없이 한 손 조작이 가능합니다.",
+          "2. 직관적 LED 출력 표시등과 원터치 버튼이 적용된 인체공학적 디자인입니다.",
+          "3. 전치부·구치부 접근 각도에 맞춘 2종 전용 팁(직선형/앵글형)이 제공됩니다."
+        ],
+        "detail": "무게 약 110g의 초경량 무선 핸드피스로 손목 피로도가 적으며, 유니트 체어 사이를 이동하며 여러 진료실에서 바로 사용할 수 있습니다.\n\n원장님 카톡 전송용 고화질 제품 컷으로, 아래 이미지 링크 복사 또는 이미지 길게 누르기로 저장하여 전달해 주세요.",
+        "keywords": ["사용법", "사진", "이미지", "본체사진", "팁사진", "외관", "크기", "무게", "디자인", "무선", "카탈로그"],
+        "imageUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='100%25' stop-color='%23E2E8F0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g2)'/%3E%3Crect x='255' y='48' width='90' height='230' rx='36' fill='%230B2545'/%3E%3Crect x='275' y='78' width='50' height='75' rx='10' fill='%231E293B' stroke='%2338BDF8' stroke-width='2'/%3E%3Ccircle cx='300' cy='102' r='6' fill='%2338BDF8'/%3E%3Ccircle cx='300' cy='125' r='6' fill='%2322C55E'/%3E%3Crect x='280' y='175' width='40' height='40' rx='20' fill='%231D6FE2'/%3E%3Crect x='284' y='278' width='32' height='28' rx='4' fill='%2394A3B8'/%3E%3Cpath d='M298 306h4l-2 46z' fill='%23475569'/%3E%3Ctext x='300' y='378' text-anchor='middle' fill='%230B2545' font-family='sans-serif' font-size='18' font-weight='bold'%3EENDOWIZ WIRELESS HANDPIECE (110g)%3C/text%3E%3C/svg%3E",
+        "mediaUrl": "https://example.com/endowiz-product-catalog.pdf",
+        "shareText": "원장님, 요청하신 엔도위즈(Endowiz) 본체 및 전용 팁 사용법과 제품 이미지 보내드립니다.\n약 110g 초경량 무선 타입으로 진료실 간 이동 사용이 매우 편리합니다."
+      },
+      {
+        "id": "EW-006",
+        "category": "주의사항",
+        "title": "출력 단계(Low/Mid/High) 설정 및 시술 시 주의사항",
+        "summary": [
+          "1. 일반 근관 소독은 기본 Mid(2단계)로 시작하고, 좁은 근관은 Low(1단계)를 권장합니다.",
+          "2. 근관 내 팁이 완전히 꽉 끼지(Binding) 않도록 0.5~1mm 여유 공간을 확보한 채 작동하세요.",
+          "3. 한 부위에 3초 이상 정지 조사하지 말고 상하 펌핑 모션(Pecking)으로 사용합니다."
+        ],
+        "detail": "안전하고 일관된 임상 결과를 위한 권장 프로토콜 및 주의사항입니다.\n\n• Low (1단계): 만곡이 심한 근관, 치근단 미성숙 치아, 얇은 근관벽\n• Mid (2단계): 일반 성인 구치부 및 소구치부 표준 세팅\n• High (3단계): 광범위 감염 근관, 재신경치료(Re-endo) 케이스\n\n※ 주의: 건조된 근관보다는 세척액이 소량 남아있는 습윤 상태에서 사용 시 플라즈마 활성 효율이 가장 높습니다.",
+        "keywords": ["주의사항", "출력", "파워", "세기", "단계", "사용시간", "과열", "파절", "부러짐", "프로토콜"],
+        "imageUrl": "",
+        "mediaUrl": "https://example.com/endowiz-protocol-sheet.pdf",
+        "shareText": "원장님, 엔도위즈 출력 단계별 권장 프로토콜 및 주의사항 안내드립니다.\n일반 케이스는 Mid(2단계)에서 2~3초간 상하 펌핑 모션으로 사용하시면 가장 안전하고 효율적입니다."
+      },
+      {
+        "id": "EW-007",
+        "category": "사용법",
+        "title": "엔도위즈 풀 패키지 구성품 & 충전 거치대 사용 방법",
+        "summary": [
+          "1. 본체 핸드피스 1대, 무선 충전 거치대(크래들), 전용 팁 2종(총 4ea) 기본 포함입니다.",
+          "2. 팁 교체용 토크 렌치, 실리콘 보호 슬리브, 한국어 퀵 매뉴얼이 함께 제공됩니다.",
+          "3. 1회 완충 시 연속 약 90분(일반 진료 기준 약 1주일) 사용 가능합니다."
+        ],
+        "detail": "개원가 및 기존 치과 어디든 추가 액세서리 구매 없이 박스 개봉 즉시 진료에 투입할 수 있는 올인원 구성입니다.\n\n[기본 구성품]\n- 엔도위즈 무선 본체 × 1\n- 무선 충전 크래들 & 어댑터 × 1\n- 전용 팁 (직선형 2개 + 앵글형 2개)\n- 전용 토크 렌치 & 멸균 트레이",
+        "keywords": ["사용법", "구성품", "패키지", "사진", "이미지", "충전기", "거치대", "크래들", "박스", "올인원", "배터리"],
+        "imageUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%230F172A'/%3E%3Crect x='45' y='45' width='510' height='310' rx='22' fill='%231E293B' stroke='%23334155' stroke-width='2'/%3E%3Crect x='80' y='95' width='130' height='190' rx='14' fill='%230B2545' stroke='%2338BDF8' stroke-width='2'/%3E%3Crect x='125' y='120' width='40' height='120' rx='16' fill='%23E2E8F0'/%3E%3Ctext x='145' y='268' text-anchor='middle' fill='%2393C5FD' font-family='sans-serif' font-size='13' font-weight='bold'%3E%EB%B3%B8%EC%B2%B4%20%2B%20%EC%B6%A9%EC%A0%84%EA%B1%B0%EC%B9%98%EB%8C%80%3C/text%3E%3Crect x='235' y='95' width='130' height='190' rx='14' fill='%230B2545' stroke='%2338BDF8' stroke-width='2'/%3E%3Cline x='275' y='130' x2='275' y2='220' stroke='%23F8FAFC' stroke-width='5' stroke-linecap='round'/%3E%3Cline x='300' y='130' x2='300' y2='220' stroke='%23F8FAFC' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M325 130v60l18 25' fill='none' stroke='%2360A5FA' stroke-width='5' stroke-linecap='round'/%3E%3Ctext x='300' y='268' text-anchor='middle' fill='%2393C5FD' font-family='sans-serif' font-size='13' font-weight='bold'%3E%EC%A0%84%EC%9A%A9%20%ED%8C%81%204ea%3C/text%3E%3Crect x='390' y='95' width='130' height='190' rx='14' fill='%230B2545' stroke='%2338BDF8' stroke-width='2'/%3E%3Ccircle cx='455' cy='175' r='34' fill='none' stroke='%2322C55E' stroke-width='5'/%3E%3Cpath d='M442 175l9 9 18-18' fill='none' stroke='%2322C55E' stroke-width='5' stroke-linecap='round'/%3E%3Ctext x='455' y='268' text-anchor='middle' fill='%2393C5FD' font-family='sans-serif' font-size='13' font-weight='bold'%3E%ED%86%A0%ED%81%AC%EB%A0%8C%EC%B9%98%20%C2%B7%20%EB%A7%A4%EB%89%B4%EC%96%BC%3C/text%3E%3Ctext x='300' y='328' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-size='16' font-weight='bold'%3EENDOWIZ FULL PACKAGE SET%3C/text%3E%3C/svg%3E",
+        "mediaUrl": "",
+        "shareText": "원장님, 엔도위즈 풀 패키지 구성품 및 충전 거치대 사용 안내 전달드립니다.\n본체, 무선 충전 크래들, 전용 팁 4ea, 토크렌치까지 모두 포함되어 있어 추가 구매 없이 바로 사용 가능합니다."
+      }
+    ];
+
+    const state = {
+      items: [],
+      logs: [],
+      manageCategory: "전체",
+      manageFilter: ""
+    };
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function ensureSeedSearchLogs() {
+      try {
+        if (localStorage.getItem(STORAGE_KEY_LOGS) !== null) return;
+        const now = Date.now();
+        const day = 24 * 60 * 60 * 1000;
+        const seeds = [
+          ["팁살균", 14, 1], ["작동원리", 11, 2], ["팁교체", 9, 2],
+          ["오토클레이브", 8, 3], ["주의사항", 7, 4], ["플라즈마", 6, 5],
+          ["사용법", 5, 6], ["충전", 4, 8], ["출력", 3, 10], ["구성품", 2, 14]
+        ];
+        const logs = [];
+        for (const [kw, count, daysAgo] of seeds) {
+          for (let i = 0; i < count; i++) {
+            logs.push({
+              keyword: kw,
+              ts: now - (daysAgo + (i % 12)) * day - i * 3600000
+            });
+          }
+        }
+        localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(logs));
+      } catch {}
+    }
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_FAQ);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch {}
+      return DEFAULT_FAQ_DATA.map(x => ({ ...x }));
+    }
+
+    function saveItems(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY_FAQ, JSON.stringify(items));
+        state.items = items;
+        return true;
+      } catch {
+        showToast("저장 공간이 부족합니다. 더 작은 이미지를 사용해 주세요.");
+        return false;
+      }
+    }
+
+    function loadRecentMonthLogs() {
+      ensureSeedSearchLogs();
+      try {
+        const cutoff = Date.now() - ONE_MONTH_MS;
+        const raw = localStorage.getItem(STORAGE_KEY_LOGS);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(x => x && typeof x.keyword === "string" && x.keyword.trim() && typeof x.ts === "number" && x.ts >= cutoff);
+      } catch {
+        return [];
+      }
+    }
+
+    function getMonthlyKeywordRanking(logs) {
+      const map = new Map();
+      for (const entry of logs) {
+        const trimmed = entry.keyword.trim();
+        const key = trimmed.toLowerCase();
+        const existing = map.get(key);
+        if (!existing) {
+          map.set(key, { keyword: trimmed, count: 1, lastTs: entry.ts });
+        } else {
+          existing.count += 1;
+          if (entry.ts > existing.lastTs) {
+            existing.lastTs = entry.ts;
+            existing.keyword = trimmed;
+          }
+        }
+      }
+      return Array.from(map.values()).sort((a, b) => {
+        if (b.count !== a.count) return b.count - a.count;
+        return b.lastTs - a.lastTs;
+      });
+    }
+
+    function formatRelativeTime(ts) {
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return "방금 전";
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin}분 전`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `${diffHr}시간 전`;
+      const diffDay = Math.floor(diffHr / 24);
+      if (diffDay < 30) return `${diffDay}일 전`;
+      return new Date(ts).toLocaleDateString("ko-KR");
+    }
+
+    function generateNextId() {
+      let maxNum = 0;
+      for (const item of state.items) {
+        const m = String(item.id || "").match(/EW-(\d+)/i);
+        if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+      }
+      return `EW-${String(maxNum + 1).padStart(3, "0")}`;
+    }
+
+    function renderKpis(ranking) {
+      const imgCount = state.items.filter(x => x.imageUrl && x.imageUrl.trim()).length;
+      document.getElementById("kpiTotalItems").textContent = `${state.items.length}건`;
+      document.getElementById("kpiImageItems").textContent = `이미지 포함 ${imgCount}건`;
+
+      const totalSearches = state.logs.length;
+      document.getElementById("kpiMonthSearches").textContent = `${totalSearches}회`;
+      document.getElementById("kpiUniqueKeywords").textContent = `고유 키워드 ${ranking.length}개`;
+
+      if (ranking.length > 0) {
+        document.getElementById("kpiTopKeyword").textContent = ranking[0].keyword;
+        document.getElementById("kpiTopKeywordCount").textContent = `최근 1개월 ${ranking[0].count}회 검색`;
+      } else {
+        document.getElementById("kpiTopKeyword").textContent = "-";
+        document.getElementById("kpiTopKeywordCount").textContent = "최근 1개월 검색 기록 없음";
+      }
+    }
+
+    function renderRanking(ranking) {
+      const container = document.getElementById("rankingContainer");
+      const now = new Date();
+      const monthAgo = new Date(Date.now() - ONE_MONTH_MS);
+      const fmt = (d) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+      document.getElementById("rankingPeriodLabel").textContent = `${fmt(monthAgo)} ~ ${fmt(now)} (최근 30일)`;
+
+      const top10 = ranking.slice(0, 10);
+      if (!top10.length) {
+        container.innerHTML = `<div class="empty-box">최근 1개월간 검색된 키워드 기록이 없습니다.</div>`;
+        return;
+      }
+
+      const maxCount = top10[0].count || 1;
+      const totalCount = state.logs.length || 1;
+
+      container.innerHTML = top10.map((row, idx) => {
+        const rank = idx + 1;
+        const badgeCls = rank <= 3 ? `top-${rank}` : "";
+        const widthPct = Math.max(8, Math.round((row.count / maxCount) * 100));
+        const sharePct = Math.round((row.count / totalCount) * 100);
+        return `
+          <div class="rank-row">
+            <div class="rank-badge ${badgeCls}">${rank}</div>
+            <div class="rank-info">
+              <div class="rank-kw-row">
+                <span class="rank-kw">${escapeHtml(row.keyword)}</span>
+                <span class="rank-count">${row.count}회 (${sharePct}%)</span>
+              </div>
+              <div class="rank-bar-track">
+                <div class="rank-bar-fill" style="width:${widthPct}%"></div>
+              </div>
+              <div class="rank-meta">최근 검색: ${escapeHtml(formatRelativeTime(row.lastTs))}</div>
+            </div>
+            <button type="button" class="btn-xs" data-prefill-kw="${escapeHtml(row.keyword)}">자료 추가</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderManageList() {
+      const pillsEl = document.getElementById("manageCategoryPills");
+      const listEl = document.getElementById("manageItemList");
+      const allCats = ["전체", ...CATEGORIES];
+
+      pillsEl.innerHTML = allCats.map(cat => {
+        const count = cat === "전체" ? state.items.length : state.items.filter(x => x.category === cat).length;
+        const active = state.manageCategory === cat ? "active" : "";
+        return `<button type="button" class="filter-pill ${active}" data-manage-cat="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</button>`;
+      }).join("");
+
+      const q = state.manageFilter.trim().toLowerCase();
+      const filtered = state.items.filter(item => {
+        if (state.manageCategory !== "전체" && item.category !== state.manageCategory) return false;
+        if (!q) return true;
+        const text = [item.id, item.category, item.title, ...(item.keywords || []), item.detail].join(" ").toLowerCase();
+        return text.includes(q);
+      });
+
+      document.getElementById("manageCountLabel").textContent = `표시 ${filtered.length}건 / 전체 ${state.items.length}건`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-box">조건에 맞는 등록 자료가 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="admin-item-card">
+          ${item.imageUrl && item.imageUrl.trim()
+            ? `<img class="item-thumb" src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" />`
+            : `<div class="item-thumb">이미지 없음</div>`
+          }
+          <div style="min-width:0;">
+            <div class="item-meta-row">
+              <span class="cat-tag">${escapeHtml(item.category)}</span>
+              <span class="id-tag">${escapeHtml(item.id)}</span>
+            </div>
+            <h3 class="item-title">${escapeHtml(item.title)}</h3>
+            <div class="item-keywords">키워드: ${escapeHtml((item.keywords || []).join(", "))}</div>
+          </div>
+          <div class="admin-item-actions">
+            <button type="button" class="btn-xs" data-edit-id="${escapeHtml(item.id)}">수정</button>
+            <button type="button" class="btn-xs danger" data-delete-id="${escapeHtml(item.id)}">삭제</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAll() {
+      const ranking = getMonthlyKeywordRanking(state.logs);
+      renderKpis(ranking);
+      renderRanking(ranking);
+      renderManageList();
+    }
+
+    // Form helpers
+    const itemForm = document.getElementById("itemForm");
+    const editingIdEl = document.getElementById("editingId");
+    const inputCategory = document.getElementById("inputCategory");
+    const inputTitle = document.getElementById("inputTitle");
+    const inputKeywords = document.getElementById("inputKeywords");
+    const inputSummary1 = document.getElementById("inputSummary1");
+    const inputSummary2 = document.getElementById("inputSummary2");
+    const inputSummary3 = document.getElementById("inputSummary3");
+    const inputDetail = document.getElementById("inputDetail");
+    const inputImageFile = document.getElementById("inputImageFile");
+    const inputImageUrl = document.getElementById("inputImageUrl");
+    const inputMediaUrl = document.getElementById("inputMediaUrl");
+    const inputShareText = document.getElementById("inputShareText");
+    const imagePreviewWrap = document.getElementById("imagePreviewWrap");
+    const imagePreviewEl = document.getElementById("imagePreviewEl");
+    const imagePreviewInfo = document.getElementById("imagePreviewInfo");
+    const submitFormBtn = document.getElementById("submitFormBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const formModeTitle = document.getElementById("formModeTitle");
+
+    function updateImagePreview(url, infoText = "이미지가 첨부되었습니다") {
+      const trimmed = (url || "").trim();
+      if (trimmed) {
+        imagePreviewEl.src = trimmed;
+        imagePreviewInfo.textContent = infoText;
+        imagePreviewWrap.classList.add("has-img");
+      } else {
+        imagePreviewEl.removeAttribute("src");
+        imagePreviewWrap.classList.remove("has-img");
+      }
+    }
+
+    function resetForm() {
+      itemForm.reset();
+      editingIdEl.value = "";
+      formModeTitle.textContent = "새 자료 · 이미지 올리기";
+      submitFormBtn.textContent = "자료 올리기";
+      cancelEditBtn.style.display = "none";
+      updateImagePreview("");
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("파일을 읽을 수 없습니다."));
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          // SVG는 그대로 유지
+          if (file.type === "image/svg+xml") {
+            resolve(dataUrl);
+            return;
+          }
+          const img = new Image();
+          img.onerror = () => resolve(dataUrl);
+          img.onload = () => {
+            const maxDim = 1000;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const outType = file.type === "image/png" ? "image/png" : "image/jpeg";
+            resolve(canvas.toDataURL(outType, 0.82));
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    inputImageFile.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file);
+        inputImageUrl.value = compressed;
+        updateImagePreview(compressed, `${file.name} 업로드 준비 완료`);
+        showToast("이미지가 첨부되었습니다");
+      } catch {
+        showToast("이미지를 불러오는 중 오류가 발생했습니다");
+      }
+      inputImageFile.value = "";
+    });
+
+    inputImageUrl.addEventListener("input", () => {
+      updateImagePreview(inputImageUrl.value, "이미지 URL 미리보기");
+    });
+
+    document.getElementById("removeImageBtn").addEventListener("click", () => {
+      inputImageUrl.value = "";
+      updateImagePreview("");
+    });
+
+    itemForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const category = inputCategory.value;
+      const title = inputTitle.value.trim();
+      const detail = inputDetail.value.trim();
+      const keywords = inputKeywords.value
+        .split(",")
+        .map(k => k.trim())
+        .filter(Boolean);
+
+      if (!title || !detail) {
+        showToast("제목과 상세 설명을 입력해 주세요");
+        return;
+      }
+
+      const summary = [inputSummary1.value.trim(), inputSummary2.value.trim(), inputSummary3.value.trim()].filter(Boolean);
+      if (!summary.length) {
+        summary.push(detail.split("\n")[0].slice(0, 80));
+      }
+
+      const editId = editingIdEl.value.trim();
+      const nextItem = {
+        id: editId || generateNextId(),
+        category,
+        title,
+        summary,
+        detail,
+        keywords: keywords.length ? keywords : [category],
+        imageUrl: inputImageUrl.value.trim(),
+        mediaUrl: inputMediaUrl.value.trim(),
+        shareText: inputShareText.value.trim()
+      };
+
+      const nextList = [...state.items];
+      if (editId) {
+        const idx = nextList.findIndex(x => x.id === editId);
+        if (idx >= 0) nextList[idx] = nextItem;
+        else nextList.unshift(nextItem);
+      } else {
+        nextList.unshift(nextItem);
+      }
+
+      if (saveItems(nextList)) {
+        resetForm();
+        renderAll();
+        showToast(editId ? "자료가 수정되었습니다" : "새 자료가 등록되었습니다");
+      }
+    });
+
+    cancelEditBtn.addEventListener("click", resetForm);
+
+    // Events: ranking prefill & clear logs
+    document.getElementById("rankingContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-prefill-kw]");
+      if (!btn) return;
+      const kw = btn.getAttribute("data-prefill-kw") || "";
+      resetForm();
+      inputKeywords.value = kw;
+      inputTitle.focus();
+      document.getElementById("uploadPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast(`'${kw}' 키워드가 입력되었습니다`);
+    });
+
+    document.getElementById("clearLogsBtn").addEventListener("click", () => {
+      if (!confirm("최근 1개월 검색 키워드 기록을 초기화할까요?")) return;
+      localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify([]));
+      state.logs = [];
+      renderAll();
+      showToast("검색 기록이 초기화되었습니다");
+    });
+
+    // Events: manage list filter, edit, delete
+    document.getElementById("manageCategoryPills").addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-manage-cat]");
+      if (!pill) return;
+      state.manageCategory = pill.getAttribute("data-manage-cat") || "전체";
+      renderManageList();
+    });
+
+    document.getElementById("manageFilterInput").addEventListener("input", (e) => {
+      state.manageFilter = e.target.value;
+      renderManageList();
+    });
+
+    document.getElementById("manageItemList").addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-id]");
+      if (editBtn) {
+        const id = editBtn.getAttribute("data-edit-id");
+        const item = state.items.find(x => x.id === id);
+        if (!item) return;
+        editingIdEl.value = item.id;
+        inputCategory.value = CATEGORIES.includes(item.category) ? item.category : CATEGORIES[0];
+        inputTitle.value = item.title || "";
+        inputKeywords.value = (item.keywords || []).join(", ");
+        inputSummary1.value = (item.summary && item.summary[0]) || "";
+        inputSummary2.value = (item.summary && item.summary[1]) || "";
+        inputSummary3.value = (item.summary && item.summary[2]) || "";
+        inputDetail.value = item.detail || "";
+        inputImageUrl.value = item.imageUrl || "";
+        inputMediaUrl.value = item.mediaUrl || "";
+        inputShareText.value = item.shareText || "";
+        updateImagePreview(item.imageUrl || "", "기존 등록 이미지");
+
+        formModeTitle.textContent = `자료 수정 (${item.id})`;
+        submitFormBtn.textContent = "수정 내용 저장";
+        cancelEditBtn.style.display = "inline-block";
+        document.getElementById("uploadPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-delete-id]");
+      if (delBtn) {
+        const id = delBtn.getAttribute("data-delete-id");
+        const item = state.items.find(x => x.id === id);
+        if (!item) return;
+        if (!confirm(`'${item.title}' 자료를 삭제할까요?`)) return;
+        const nextList = state.items.filter(x => x.id !== id);
+        if (saveItems(nextList)) {
+          if (editingIdEl.value === id) resetForm();
+          renderAll();
+          showToast("자료가 삭제되었습니다");
+        }
+      }
+    });
+
+    // Header actions
+    document.getElementById("restoreDefaultBtn").addEventListener("click", () => {
+      if (!confirm("등록한 자료를 기본 샘플 6건으로 복원할까요?")) return;
+      if (saveItems(DEFAULT_FAQ_DATA.map(x => ({ ...x })))) {
+        resetForm();
+        renderAll();
+        showToast("기본 데이터로 복원되었습니다");
+      }
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state.items, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `endowiz-data-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("JSON 파일이 다운로드되었습니다");
+    });
+
+    // 사용자 화면에서 검색 시 실시간 반영
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY_LOGS) {
+        state.logs = loadRecentMonthLogs();
+        renderAll();
+      } else if (e.key === STORAGE_KEY_FAQ) {
+        state.items = loadItems();
+        renderAll();
+      }
+    });
+
+    // Init
+    state.items = loadItems();
+    state.logs = loadRecentMonthLogs();
+    renderAll();
+  </script>
+</body>
+</html>

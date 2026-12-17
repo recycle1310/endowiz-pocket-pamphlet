@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B2545" />
+  <title>ENDOWIZ 포켓 팜플렛</title>
+  <style>
+    :root {
+      --navy-900: #0B2545;
+      --navy-800: #13315C;
+      --blue-600: #1D6FE2;
+      --blue-700: #1558B8;
+      --blue-50: #EEF5FF;
+      --blue-100: #DCEAFE;
+      --emerald-700: #047857;
+      --emerald-50: #ECFDF5;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-400: #94A3B8;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --bg-page: #EEF2F7;
+      --bg-app: #F8FAFC;
+      --white: #FFFFFF;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 14px rgba(11, 37, 69, 0.08);
+      --shadow-lg: 0 16px 40px rgba(11, 37, 69, 0.22);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --touch-min: 44px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--slate-900);
+      font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    /* App Container: Mobile-first, centered shell on desktop */
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 36px rgba(11, 37, 69, 0.09);
+    }
+
+    /* Top Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 16px 16px 12px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .count-pill {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #E0ECFF;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .admin-link-btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--navy-900);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s ease;
+    }
+
+    .admin-link-btn:hover {
+      background: var(--white);
+    }
+
+    /* View Switcher Tabs */
+    .view-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .view-tab-btn {
+      min-height: var(--touch-min);
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .view-tab-btn[aria-selected="true"] {
+      background: var(--white);
+      color: var(--navy-900);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Sticky Search & Filter Area */
+    .sticky-controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 250, 252, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 12px 16px 10px;
+    }
+
+    /* 첫 화면: 키워드 검색창 + 작은 카테고리 4개 중앙 배치 */
+    .sticky-controls.is-landing {
+      position: static;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 20px 72px;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: none;
+    }
+
+    .sticky-controls.is-landing .search-form {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .sticky-controls.is-landing .search-input {
+      height: 52px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .sticky-controls.is-landing .search-submit-btn {
+      height: 52px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .sticky-controls.is-landing .category-scroll {
+      justify-content: center;
+      flex-wrap: wrap;
+      overflow-x: visible;
+      gap: 8px;
+      padding: 14px 0 0;
+      max-width: 440px;
+    }
+
+    .sticky-controls.is-landing .cat-chip {
+      min-height: 30px;
+      padding: 4px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-600);
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+
+    .sticky-controls.is-landing .cat-chip:hover {
+      color: var(--blue-600);
+      border-color: var(--blue-100);
+      background: var(--blue-50);
+    }
+
+    .sticky-controls:not(.is-landing) .category-scroll {
+      display: none;
+    }
+
+    .main-content.is-hidden {
+      display: none;
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-submit-btn {
+      height: 48px;
+      min-width: 68px;
+      padding: 0 16px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--blue-600);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(29, 111, 226, 0.24);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .search-submit-btn:active {
+      background: var(--blue-700);
+      transform: scale(0.98);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--slate-400);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 46px 0 42px;
+      border: 2px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      color: var(--slate-900);
+      font-size: 16px;
+      font-weight: 500;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--slate-400);
+      font-size: 14px;
+    }
+
+    .search-input:focus {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(29, 111, 226, 0.14);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 4px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      color: var(--slate-500);
+      border-radius: 10px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    .clear-btn:active {
+      background: var(--slate-100);
+    }
+
+    /* Hashtag Category Filter Row */
+    .category-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .category-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      min-height: var(--touch-min);
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-700);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .cat-chip .cat-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-600);
+    }
+
+    .cat-chip.active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: var(--white);
+      box-shadow: 0 3px 10px rgba(11, 37, 69, 0.22);
+    }
+
+    .cat-chip.active .cat-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--white);
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding: 14px 16px 28px;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--slate-600);
+      font-weight: 600;
+    }
+
+    .status-reset-link {
+      border: none;
+      background: transparent;
+      color: var(--blue-600);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 8px;
+      min-height: 36px;
+      border-radius: 8px;
+    }
+
+    /* Card List View */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      position: relative;
+    }
+
+    .faq-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: var(--shadow-md);
+    }
+
+    .faq-card:active {
+      transform: scale(0.99);
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      line-height: 1.3;
+    }
+
+    .badge-category {
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid var(--blue-100);
+    }
+
+    .badge-public {
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+    }
+
+    .badge-media {
+      background: var(--slate-100);
+      color: var(--slate-600);
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+    }
+
+    .card-summary {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .card-summary li {
+      font-size: 13.8px;
+      color: var(--slate-700);
+      line-height: 1.45;
+      background: var(--slate-100);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+
+    .card-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-more-hint {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-500);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-card-copy {
+      min-height: var(--touch-min);
+      padding: 0 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--blue-600);
+      color: var(--white);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(29, 111, 226, 0.25);
+    }
+
+    .btn-card-copy:active {
+      background: var(--blue-700);
+    }
+
+    mark.hl {
+      background: #FEF08A;
+      color: var(--navy-900);
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 800;
+    }
+
+    /* Gallery View */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .gallery-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .gallery-card:active {
+      transform: scale(0.98);
+    }
+
+    .gallery-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--slate-100);
+      overflow: hidden;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .gallery-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-badge-float {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(11, 37, 69, 0.85);
+      color: var(--white);
+    }
+
+    .gallery-body {
+      padding: 10px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .gallery-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .gallery-sub {
+      margin-top: auto;
+      font-size: 11.5px;
+      color: var(--blue-600);
+      font-weight: 700;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--white);
+      border: 1px dashed var(--slate-300, #CBD5E1);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .empty-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: var(--blue-50);
+      color: var(--blue-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-msg {
+      margin: 0 0 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--slate-700);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .btn-reset-main {
+      min-height: var(--touch-min);
+      padding: 0 20px;
+      border: none;
+      border-radius: 12px;
+      background: var(--navy-900);
+      color: var(--white);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 37, 69, 0.56);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 521px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92dvh;
+      background: var(--white);
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: sheetUp 0.2s ease-out;
+    }
+
+    @media (min-width: 521px) {
+      .modal-sheet {
+        border-radius: 20px;
+        max-height: 88dvh;
+      }
+    }
+
+    @keyframes sheetUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--white);
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 6px 0 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-close-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--slate-700);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-section-label {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .modal-summary-list {
+      list-style: none;
+      margin: 0;
+      padding: 12px;
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-summary-list li {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.45;
+    }
+
+    .modal-detail-text {
+      margin: 0;
+      font-size: 15px;
+      color: var(--slate-800, #1E293B);
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .modal-image-box {
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--slate-100);
+    }
+
+    .modal-image-box img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      display: block;
+      background: #FFFFFF;
+    }
+
+    .modal-image-actions {
+      padding: 10px 12px;
+      background: var(--white);
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .image-save-guide {
+      font-size: 12px;
+      color: var(--slate-600);
+      font-weight: 500;
+    }
+
+    .image-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      min-height: var(--touch-min);
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--white);
+      color: var(--navy-900);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      flex: 1;
+    }
+
+    .btn-outline:active {
+      background: var(--slate-100);
+    }
+
+    .media-link-btn {
+      min-height: 48px;
+      width: 100%;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--blue-600);
+      background: var(--blue-50);
+      color: var(--blue-700);
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .share-preview-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .share-preview-text {
+      margin: 0;
+      font-size: 14px;
+      color: #78350F;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .modal-footer {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--slate-200);
+      background: var(--white);
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-modal-copy {
+      flex: 2;
+      min-height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: var(--blue-600);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(29, 111, 226, 0.28);
+    }
+
+    .btn-modal-copy:active {
+      background: var(--blue-700);
+    }
+
+    .btn-modal-close {
+      flex: 1;
+      min-height: 48px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 12px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast Message */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.94);
+      color: var(--white);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 상단 헤더 -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-wrap" id="brandHomeBtn" role="button" tabindex="0" aria-label="첫 화면으로 이동">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M8 4l2 3M16 4l-2 3"/>
+              <rect x="9" y="8" width="6" height="13" rx="3"/>
+              <path d="M12 12v5"/>
+            </svg>
+          </div>
+          <div style="min-width:0;">
+            <h1 class="brand-title">ENDOWIZ 포켓 팜플렛</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="count-pill" id="totalBadge">0건</span>
+          <a class="admin-link-btn" href="admin.html" title="관리자 페이지 열기">관리자</a>
+        </div>
+      </div>
+
+      <nav class="view-tabs" role="tablist" aria-label="화면 보기 전환">
+        <button
+          type="button"
+          class="view-tab-btn"
+          id="tabSearchView"
+          role="tab"
+          aria-selected="true"
+          data-view="list"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          전체 검색
+        </button>
+        <button
+          type="button"
+          class="view-tab-btn"
+          id="tabGalleryView"
+          role="tab"
+          aria-selected="false"
+          data-view="gallery"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+          </svg>
+          이미지 모아보기
+        </button>
+      </nav>
+    </header>
+
+    <!-- Sticky 검색 및 필터 영역 -->
+    <section class="sticky-controls is-landing" id="stickyControls" aria-label="검색 및 카테고리 필터">
+      <form class="search-form" id="searchForm" role="search">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </span>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="text"
+            inputmode="search"
+            enterkeyhint="search"
+            autocomplete="off"
+            placeholder="키워드 입력 후 검색 버튼을 누르세요"
+            aria-label="엔도위즈 자료 통합 검색"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            class="clear-btn"
+            aria-label="검색어 지우기"
+            title="검색어 지우기"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <button type="submit" id="searchSubmitBtn" class="search-submit-btn">검색</button>
+      </form>
+
+      <div class="category-scroll" id="categoryBar" role="group" aria-label="카테고리 선택">
+        <!-- JS로 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 콘텐츠 리스트 / 갤러리 영역 -->
+    <main class="main-content is-hidden" id="mainContent">
+      <div class="status-bar">
+        <span id="resultSummaryText">전체 0건</span>
+        <button type="button" id="resetFilterLink" class="status-reset-link" style="display:none;">처음으로</button>
+      </div>
+
+      <div id="contentContainer">
+        <!-- 카드 또는 갤러리 또는 빈 화면 렌더링 -->
+      </div>
+    </main>
+  </div>
+
+  <!-- 상세 보기 모달 -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet" id="modalSheet">
+      <div class="modal-header">
+        <div style="min-width:0;">
+          <div class="card-badges" id="modalBadges"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+        </div>
+        <button type="button" class="modal-close-icon" id="modalCloseTopBtn" aria-label="상세 창 닫기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <!-- JS로 상세 내용 채움 -->
+      </div>
+
+      <div class="modal-footer" id="modalFooter">
+        <!-- 하단 고정 액션 바 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 메시지 -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6 9 17l-5-5"/>
+    </svg>
+    <span id="toastText">복사되었습니다</span>
+  </div>
+
+  <script>
+    /* ============================================================================
+     * [마케터/관리자용 데이터 수정 영역]
+     * 별도의 개발 지식 없이 아래 FAQ_DATA 배열 안의 항목만 수정·추가·삭제하세요.
+     *
+     * 각 항목 필드 안내:
+     * - id        : 고유 번호 (예: "EW-001")
+     * - category  : 반드시 아래 4개 중 하나를 입력하세요.
+     *               "작동원리" | "사용법" | "팁살균" | "주의사항"
+     * - title     : 원장님 질문 또는 자료 제목
+     * - summary   : 핵심 3줄 요약 (배열 형태 ["1. ...", "2. ...", "3. ..."])
+     * - detail    : 상세 설명 (줄바꿈이 필요하면 \n 입력)
+     * - keywords  : 검색 유의어/구어체/오타 대비 키워드 배열
+     * - imageUrl  : 이미지 URL (없으면 "" 입력. 실제 운영 시 https://... 또는 ./images/... 입력)
+     * - mediaUrl  : 영상 또는 브로슈어 PDF 링크 (없으면 "" 입력)
+     * - shareText : [카톡용 문구 복사] 클릭 시 클립보드에 복사될 텍스트
+     * ============================================================================ */
+    const DEFAULT_FAQ_DATA = [
+      {
+        "id": "EW-001",
+        "category": "작동원리",
+        "title": "엔도위즈의 핵심 작동 원리가 뭔가요?",
+        "summary": [
+          "1. 고주파(RF) 미세 플라즈마 에너지로 근관 내 세균과 바이오필름을 즉각 비활성화합니다.",
+          "2. 기존 물리적 파일링·약액 세척만으로 닿기 힘든 측방 근관(Lateral canal)까지 에너지를 전달합니다.",
+          "3. 비접촉/저자극 출력 제어로 치아 조직 손상을 최소화하며 빠른 근관 소독을 돕습니다."
+        ],
+        "detail": "엔도위즈(Endowiz)는 정밀 제어된 고주파 미세 플라즈마 원리를 이용해 근관 내부의 수분 및 세척액 환경에서 활성 플라즈마 반응을 유도합니다.\n\n• 좁고 굴곡진 근관 끝단(Apical)과 상아세관 미세 틈새의 혐기성 세균까지 효과적으로 도달합니다.\n• 1회 작동 시간이 수 초 이내로 짧아 체어타임을 줄여주며, 열 손상 방지 알고리즘이 내장되어 안전합니다.",
+        "keywords": ["작동원리", "원리", "메커니즘", "어떻게돌아가", "기술", "플라즈마", "고주파", "초음파", "RF", "원리가"],
+        "imageUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230B2545'/%3E%3Cstop offset='100%25' stop-color='%231D6FE2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23bg)'/%3E%3Ccircle cx='300' cy='180' r='95' fill='rgba(255,255,255,0.1)' stroke='%2393C5FD' stroke-width='2' stroke-dasharray='6 6'/%3E%3Cpath d='M285 75h30l-8 115h-14z' fill='%23E2E8F0'/%3E%3Cpath d='M296 190h8l-4 72z' fill='%2360A5FA'/%3E%3Ccircle cx='300' cy='266' r='22' fill='rgba(96,165,250,0.45)'/%3E%3Ccircle cx='300' cy='266' r='10' fill='%23FFFFFF'/%3E%3Ctext x='300' y='334' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-size='22' font-weight='bold'%3EENDOWIZ PLASMA MECHANISM%3C/text%3E%3Ctext x='300' y='362' text-anchor='middle' fill='%23BFDBFE' font-family='sans-serif' font-size='14'%3E%EA%B3%A0%EC%A3%BC%ED%8C%8C%20%EB%AF%B8%EC%84%B8%20%ED%94%8C%EB%9D%BC%EC%A6%88%EB%A7%88%20%EA%B7%BC%EA%B4%80%20%EC%86%8C%EB%8F%85%20%EC%9B%90%EB%A6%AC%EB%8F%84%3C/text%3E%3C/svg%3E",
+        "mediaUrl": "https://example.com/endowiz-mechanism-video",
+        "shareText": "원장님, 요청하신 엔도위즈(Endowiz) 핵심 작동 원리 자료 보내드립니다.\n고주파 미세 플라즈마 방식으로 굴곡진 근관 끝단까지 빠르고 안전하게 소독할 수 있습니다. 궁금하신 점 편하게 말씀 주세요!"
+      },
+      {
+        "id": "EW-002",
+        "category": "팁살균",
+        "title": "전용 팁(Tip) 분리 및 134℃ 오토클레이브 살균·멸균 방법은?",
+        "summary": [
+          "1. 전용 토크 렌치 또는 손으로 시계 반대 방향 반 바퀴만 돌리면 2초 만에 분리됩니다.",
+          "2. 사용 후 초음파 세척기로 이물질 제거 후 멸균 파우치에 넣어 소독합니다.",
+          "3. 전용 팁과 핸드피스 슬리브 모두 134℃ 고압증기멸균(오토클레이브)이 가능합니다."
+        ],
+        "detail": "현장 스태프(치과위생사 선생님)도 별도 교육 없이 바로 위생 관리할 수 있도록 설계되었습니다.\n\n[팁 분리 및 살균 순서]\n1) 본체 전원이 꺼진 상태에서 기존 팁을 반시계 방향으로 돌려 분리합니다.\n2) 사용 후 팁은 초음파 세척기로 이물질 제거 후 134℃ 오토클레이브 멸균 파우치에 넣어 살균하세요.\n3) 멸균된 새 팁을 삽입구에 맞추고 시계 방향으로 멈출 때까지 부드럽게 체결합니다.",
+        "keywords": ["팁살균", "살균", "팁교체", "팁", "교체", "분리", "오토클레이브", "멸균", "소독", "스태프", "위생사"],
+        "imageUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23F1F5F9'/%3E%3Crect x='50' y='45' width='500' height='310' rx='20' fill='%23FFFFFF' stroke='%23CBD5E1' stroke-width='2'/%3E%3Crect x='95' y='130' width='180' height='44' rx='22' fill='%230B2545'/%3E%3Crect x='285' y='140' width='70' height='24' rx='6' fill='%231D6FE2'/%3E%3Cpath d='M355 148h125l22 4-22 4H355z' fill='%2364748B'/%3E%3Cpath d='M280 110c18-16 42-16 60 0' fill='none' stroke='%231D6FE2' stroke-width='4' stroke-linecap='round'/%3E%3Cpolygon points='343,114 333,100 347,98' fill='%231D6FE2'/%3E%3Ctext x='300' y='255' text-anchor='middle' fill='%230B2545' font-family='sans-serif' font-size='22' font-weight='bold'%3E1-STEP TIP REPLACEMENT%3C/text%3E%3Ctext x='300' y='286' text-anchor='middle' fill='%23475569' font-family='sans-serif' font-size='15'%3E2%EC%B4%88%20%ED%80%B5%20%EC%B2%B4%EA%B2%B0%20%C2%B7%20134%E2%84%83%20%EC%98%A4%ED%86%A0%ED%81%B4%EB%A0%88%EC%9D%B4%EB%B8%8C%20%EB%A9%B8%EA%B7%A0%20%EC%A7%80%EC%9B%90%3C/text%3E%3C/svg%3E",
+        "mediaUrl": "https://example.com/endowiz-tip-guide",
+        "shareText": "원장님, 엔도위즈 전용 팁 분리 및 살균·멸균 가이드 전달드립니다.\n시계 반대 방향으로 가볍게 돌려 2초 만에 분리 가능하며, 134℃ 오토클레이브 멸균을 지원해 위생 관리가 매우 간편합니다."
+      },
+      {
+        "id": "EW-003",
+        "category": "작동원리",
+        "title": "플라즈마 근관 소독 방식의 임상적 원리 및 장점은?",
+        "summary": [
+          "1. NaOCl/EDTA 세척만으로는 제거가 까다로운 E. faecalis 등 난치성 세균 감소에 강점을 보입니다.",
+          "2. 1회 내원(Single-visit) 신경치료 마무리 가능성을 높여 재내원·예약 부담을 줄여줍니다.",
+          "3. 시술 후 술후 동통(Post-operative pain) 클레임 감소에 도움을 주어 환자 만족도가 높습니다."
+        ],
+        "detail": "신경치료(근관치료)에서 가장 큰 스트레스는 재감염과 술후 통증입니다.\n\n• 기존 방식 대비 좁은 부근관(Accessory canal)까지 플라즈마 활성 전달이 가능해 잔존 세균 재증식을 억제합니다.\n• 삼출물이나 출혈이 있는 근관에서도 건조 및 소독 보조 효과가 뛰어나 크라운 보철 전 예후 안정성을 높입니다.\n• 체어타임 5~10분 단축 효과로 원장님 피로도 감소에 기여합니다.",
+        "keywords": ["임상장점", "장점", "효과", "세균", "멸균율", "통증", "술후통증", "시간단축", "안전성", "논문", "임상", "신경치료", "작동원리"],
+        "imageUrl": "",
+        "mediaUrl": "https://example.com/endowiz-clinical-brochure.pdf",
+        "shareText": "원장님, 엔도위즈 플라즈마 작동 원리 및 임상 장점 요약 자료 공유드립니다.\n난치성 세균 억제와 술후 통증 경감에 도움을 주며, 신경치료 체어타임을 단축시켜 원장님과 환자분 모두의 만족도를 높일 수 있습니다."
+      },
+      {
+        "id": "EW-004",
+        "category": "사용법",
+        "title": "엔도위즈 본체 및 전용 팁 기본 사용법 · 제품 이미지",
+        "summary": [
+          "1. 무선 펜 타입 슬림 바디로 어느 체어에서나 선 걸림 없이 한 손 조작이 가능합니다.",
+          "2. 직관적 LED 출력 표시등과 원터치 버튼이 적용된 인체공학적 디자인입니다.",
+          "3. 전치부·구치부 접근 각도에 맞춘 2종 전용 팁(직선형/앵글형)이 제공됩니다."
+        ],
+        "detail": "무게 약 110g의 초경량 무선 핸드피스로 손목 피로도가 적으며, 유니트 체어 사이를 이동하며 여러 진료실에서 바로 사용할 수 있습니다.\n\n원장님 카톡 전송용 고화질 제품 컷으로, 아래 이미지 링크 복사 또는 이미지 길게 누르기로 저장하여 전달해 주세요.",
+        "keywords": ["사용법", "사진", "이미지", "본체사진", "팁사진", "외관", "크기", "무게", "디자인", "무선", "카탈로그"],
+        "imageUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='100%25' stop-color='%23E2E8F0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g2)'/%3E%3Crect x='255' y='48' width='90' height='230' rx='36' fill='%230B2545'/%3E%3Crect x='275' y='78' width='50' height='75' rx='10' fill='%231E293B' stroke='%2338BDF8' stroke-width='2'/%3E%3Ccircle cx='300' cy='102' r='6' fill='%2338BDF8'/%3E%3Ccircle cx='300' cy='125' r='6' fill='%2322C55E'/%3E%3Crect x='280' y='175' width='40' height='40' rx='20' fill='%231D6FE2'/%3E%3Crect x='284' y='278' width='32' height='28' rx='4' fill='%2394A3B8'/%3E%3Cpath d='M298 306h4l-2 46z' fill='%23475569'/%3E%3Ctext x='300' y='378' text-anchor='middle' fill='%230B2545' font-family='sans-serif' font-size='18' font-weight='bold'%3EENDOWIZ WIRELESS HANDPIECE (110g)%3C/text%3E%3C/svg%3E",
+        "mediaUrl": "https://example.com/endowiz-product-catalog.pdf",
+        "shareText": "원장님, 요청하신 엔도위즈(Endowiz) 본체 및 전용 팁 사용법과 제품 이미지 보내드립니다.\n약 110g 초경량 무선 타입으로 진료실 간 이동 사용이 매우 편리합니다."
+      },
+      {
+        "id": "EW-006",
+        "category": "주의사항",
+        "title": "출력 단계(Low/Mid/High) 설정 및 시술 시 주의사항",
+        "summary": [
+          "1. 일반 근관 소독은 기본 Mid(2단계)로 시작하고, 좁은 근관은 Low(1단계)를 권장합니다.",
+          "2. 근관 내 팁이 완전히 꽉 끼지(Binding) 않도록 0.5~1mm 여유 공간을 확보한 채 작동하세요.",
+          "3. 한 부위에 3초 이상 정지 조사하지 말고 상하 펌핑 모션(Pecking)으로 사용합니다."
+        ],
+        "detail": "안전하고 일관된 임상 결과를 위한 권장 프로토콜 및 주의사항입니다.\n\n• Low (1단계): 만곡이 심한 근관, 치근단 미성숙 치아, 얇은 근관벽\n• Mid (2단계): 일반 성인 구치부 및 소구치부 표준 세팅\n• High (3단계): 광범위 감염 근관, 재신경치료(Re-endo) 케이스\n\n※ 주의: 건조된 근관보다는 세척액이 소량 남아있는 습윤 상태에서 사용 시 플라즈마 활성 효율이 가장 높습니다.",
+        "keywords": ["주의사항", "출력", "파워", "세기", "단계", "사용시간", "과열", "파절", "부러짐", "프로토콜"],
+        "imageUrl": "",
+        "mediaUrl": "https://example.com/endowiz-protocol-sheet.pdf",
+        "shareText": "원장님, 엔도위즈 출력 단계별 권장 프로토콜 및 주의사항 안내드립니다.\n일반 케이스는 Mid(2단계)에서 2~3초간 상하 펌핑 모션으로 사용하시면 가장 안전하고 효율적입니다."
+      },
+      {
+        "id": "EW-007",
+        "category": "사용법",
+        "title": "엔도위즈 풀 패키지 구성품 & 충전 거치대 사용 방법",
+        "summary": [
+          "1. 본체 핸드피스 1대, 무선 충전 거치대(크래들), 전용 팁 2종(총 4ea) 기본 포함입니다.",
+          "2. 팁 교체용 토크 렌치, 실리콘 보호 슬리브, 한국어 퀵 매뉴얼이 함께 제공됩니다.",
+          "3. 1회 완충 시 연속 약 90분(일반 진료 기준 약 1주일) 사용 가능합니다."
+        ],
+        "detail": "개원가 및 기존 치과 어디든 추가 액세서리 구매 없이 박스 개봉 즉시 진료에 투입할 수 있는 올인원 구성입니다.\n\n[기본 구성품]\n- 엔도위즈 무선 본체 × 1\n- 무선 충전 크래들 & 어댑터 × 1\n- 전용 팁 (직선형 2개 + 앵글형 2개)\n- 전용 토크 렌치 & 멸균 트레이",
+        "keywords": ["사용법", "구성품", "패키지", "사진", "이미지", "충전기", "거치대", "크래들", "박스", "올인원", "배터리"],
+        "imageUrl": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%230F172A'/%3E%3Crect x='45' y='45' width='510' height='310' rx='22' fill='%231E293B' stroke='%23334155' stroke-width='2'/%3E%3Crect x='80' y='95' width='130' height='190' rx='14' fill='%230B2545' stroke='%2338BDF8' stroke-width='2'/%3E%3Crect x='125' y='120' width='40' height='120' rx='16' fill='%23E2E8F0'/%3E%3Ctext x='145' y='268' text-anchor='middle' fill='%2393C5FD' font-family='sans-serif' font-size='13' font-weight='bold'%3E%EB%B3%B8%EC%B2%B4%20%2B%20%EC%B6%A9%EC%A0%84%EA%B1%B0%EC%B9%98%EB%8C%80%3C/text%3E%3Crect x='235' y='95' width='130' height='190' rx='14' fill='%230B2545' stroke='%2338BDF8' stroke-width='2'/%3E%3Cline x='275' y='130' x2='275' y2='220' stroke='%23F8FAFC' stroke-width='5' stroke-linecap='round'/%3E%3Cline x='300' y='130' x2='300' y2='220' stroke='%23F8FAFC' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M325 130v60l18 25' fill='none' stroke='%2360A5FA' stroke-width='5' stroke-linecap='round'/%3E%3Ctext x='300' y='268' text-anchor='middle' fill='%2393C5FD' font-family='sans-serif' font-size='13' font-weight='bold'%3E%EC%A0%84%EC%9A%A9%20%ED%8C%81%204ea%3C/text%3E%3Crect x='390' y='95' width='130' height='190' rx='14' fill='%230B2545' stroke='%2338BDF8' stroke-width='2'/%3E%3Ccircle cx='455' cy='175' r='34' fill='none' stroke='%2322C55E' stroke-width='5'/%3E%3Cpath d='M442 175l9 9 18-18' fill='none' stroke='%2322C55E' stroke-width='5' stroke-linecap='round'/%3E%3Ctext x='455' y='268' text-anchor='middle' fill='%2393C5FD' font-family='sans-serif' font-size='13' font-weight='bold'%3E%ED%86%A0%ED%81%AC%EB%A0%8C%EC%B9%98%20%C2%B7%20%EB%A7%A4%EB%89%B4%EC%96%BC%3C/text%3E%3Ctext x='300' y='328' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-size='16' font-weight='bold'%3EENDOWIZ FULL PACKAGE SET%3C/text%3E%3C/svg%3E",
+        "mediaUrl": "",
+        "shareText": "원장님, 엔도위즈 풀 패키지 구성품 및 충전 거치대 사용 안내 전달드립니다.\n본체, 무선 충전 크래들, 전용 팁 4ea, 토크렌치까지 모두 포함되어 있어 추가 구매 없이 바로 사용 가능합니다."
+      }
+    ];
+
+    /* ============================================================================
+     * 앱 실행 로직 (수정 불필요)
+     * ============================================================================ */
+    const STORAGE_KEY_FAQ = "endowiz_faq_data_v1";
+    const STORAGE_KEY_LOGS = "endowiz_search_logs_v1";
+    const ONE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
+    const CATEGORIES = ["작동원리", "사용법", "팁살균", "주의사항"];
+
+    function loadFaqData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_FAQ);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch {}
+      return DEFAULT_FAQ_DATA.map(item => ({ ...item }));
+    }
+
+    function ensureSeedSearchLogs() {
+      try {
+        if (localStorage.getItem(STORAGE_KEY_LOGS) !== null) return;
+        const now = Date.now();
+        const day = 24 * 60 * 60 * 1000;
+        const seeds = [
+          ["팁살균", 14, 1], ["작동원리", 11, 2], ["팁교체", 9, 2],
+          ["오토클레이브", 8, 3], ["주의사항", 7, 4], ["플라즈마", 6, 5],
+          ["사용법", 5, 6], ["충전", 4, 8], ["출력", 3, 10], ["구성품", 2, 14]
+        ];
+        const logs = [];
+        for (const [kw, count, daysAgo] of seeds) {
+          for (let i = 0; i < count; i++) {
+            logs.push({
+              keyword: kw,
+              ts: now - (daysAgo + (i % 12)) * day - i * 3600000
+            });
+          }
+        }
+        localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(logs));
+      } catch {}
+    }
+
+    function logSearchKeyword(rawKeyword) {
+      const kw = (rawKeyword || "").trim();
+      if (!kw) return;
+      try {
+        ensureSeedSearchLogs();
+        const cutoff = Date.now() - ONE_MONTH_MS;
+        const raw = localStorage.getItem(STORAGE_KEY_LOGS);
+        const list = raw ? JSON.parse(raw) : [];
+        const filtered = Array.isArray(list) ? list.filter(x => x && typeof x.ts === "number" && x.ts >= cutoff) : [];
+        filtered.push({ keyword: kw, ts: Date.now() });
+        localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(filtered));
+      } catch {}
+    }
+
+    let FAQ_DATA = loadFaqData();
+    ensureSeedSearchLogs();
+
+    const state = {
+      query: "",
+      category: "",
+      view: "list" // "list" | "gallery"
+    };
+
+    // DOM Elements
+    const brandHomeBtn = document.getElementById("brandHomeBtn");
+    const stickyControls = document.getElementById("stickyControls");
+    const mainContent = document.getElementById("mainContent");
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const categoryBar = document.getElementById("categoryBar");
+    const contentContainer = document.getElementById("contentContainer");
+    const resultSummaryText = document.getElementById("resultSummaryText");
+    const resetFilterLink = document.getElementById("resetFilterLink");
+    const totalBadge = document.getElementById("totalBadge");
+    const tabSearchView = document.getElementById("tabSearchView");
+    const tabGalleryView = document.getElementById("tabGalleryView");
+    const detailModal = document.getElementById("detailModal");
+    const modalBadges = document.getElementById("modalBadges");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalFooter = document.getElementById("modalFooter");
+    const modalCloseTopBtn = document.getElementById("modalCloseTopBtn");
+    const toastEl = document.getElementById("toast");
+    const toastTextEl = document.getElementById("toastText");
+
+    let toastTimer = null;
+
+    // 한글 자모 분해 & 초성 추출 유틸 (구어체/오타/초성 검색 지원)
+    const CHO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+    const JUNG = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
+    const JONG = ["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+
+    function normalizeCompact(str) {
+      return (str || "").toLowerCase().replace(/\s+/g, "").trim();
+    }
+
+    function extractChoseong(str) {
+      let out = "";
+      for (const ch of (str || "")) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) {
+          out += CHO[Math.floor((code - 0xAC00) / 588)];
+        } else if (!/\s/.test(ch)) {
+          out += ch.toLowerCase();
+        }
+      }
+      return out;
+    }
+
+    function decomposeJamo(str) {
+      let out = "";
+      for (const ch of normalizeCompact(str)) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) {
+          const offset = code - 0xAC00;
+          const c = Math.floor(offset / 588);
+          const j = Math.floor((offset % 588) / 28);
+          const k = offset % 28;
+          out += CHO[c] + JUNG[j] + (JONG[k] || "");
+        } else {
+          out += ch;
+        }
+      }
+      return out;
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length;
+      const n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return dp[m][n];
+    }
+
+    // 오타 허용 자모 유사도 체크 (예: "팁교채" -> "팁교체", "원니" -> "원리")
+    function isFuzzyJamoMatch(queryToken, targetText) {
+      const qJamo = decomposeJamo(queryToken);
+      if (qJamo.length < 3) return false;
+      const words = (targetText || "").toLowerCase().split(/[\s,./()·\-!?'"“”]+/).filter(Boolean);
+      for (const word of words) {
+        const wJamo = decomposeJamo(word);
+        if (!wJamo) continue;
+        if (wJamo.includes(qJamo)) return true;
+        // 단어 길이가 비슷할 때만 편집 거리 허용
+        if (Math.abs(wJamo.length - qJamo.length) <= 2) {
+          const maxDist = qJamo.length >= 6 ? 2 : 1;
+          if (levenshtein(qJamo, wJamo) <= maxDist) return true;
+        }
+        // 긴 단어의 부분 슬라이딩 윈도우(오타 1자 허용)
+        if (wJamo.length > qJamo.length && qJamo.length >= 4) {
+          for (let i = 0; i <= wJamo.length - qJamo.length; i++) {
+            const slice = wJamo.slice(i, i + qJamo.length);
+            if (levenshtein(qJamo, slice) <= 1) return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    // 검색 점수 계산 (0이면 미매칭, 높을수록 상위 노출)
+    function scoreItem(item, rawQuery) {
+      const trimmed = rawQuery.trim();
+      if (!trimmed) return 1;
+
+      const tokens = trimmed.toLowerCase().split(/\s+/).filter(Boolean);
+      const compactFullQuery = normalizeCompact(trimmed);
+      const titleCompact = normalizeCompact(item.title);
+      const categoryCompact = normalizeCompact(item.category);
+      const summaryCompact = normalizeCompact((item.summary || []).join(" "));
+      const detailCompact = normalizeCompact(item.detail);
+      const keywordsText = (item.keywords || []).join(" ");
+      const keywordsCompact = normalizeCompact(keywordsText);
+      const allText = [item.title, item.category, ...(item.summary || []), item.detail, ...(item.keywords || [])].join(" ");
+      const allChoseong = extractChoseong(allText);
+
+      let totalScore = 0;
+
+      for (const token of tokens) {
+        const tCompact = normalizeCompact(token);
+        if (!tCompact) continue;
+
+        let tokenScore = 0;
+        if (keywordsCompact.includes(tCompact)) tokenScore += 12;
+        if (titleCompact.includes(tCompact)) tokenScore += 10;
+        if (categoryCompact.includes(tCompact)) tokenScore += 8;
+        if (summaryCompact.includes(tCompact)) tokenScore += 6;
+        if (detailCompact.includes(tCompact)) tokenScore += 3;
+
+        // 초성 검색 지원 (예: "ㅌㄱㅊ")
+        const isOnlyChoseong = /^[ㄱ-ㅎ]+$/.test(tCompact);
+        if (tokenScore === 0 && isOnlyChoseong && tCompact.length >= 2) {
+          if (allChoseong.includes(tCompact)) tokenScore += 4;
+        }
+
+        // 오타 허용 자모 퍼지 매칭
+        if (tokenScore === 0) {
+          if (isFuzzyJamoMatch(tCompact, keywordsText)) tokenScore += 5;
+          else if (isFuzzyJamoMatch(tCompact, item.title)) tokenScore += 4;
+          else if (isFuzzyJamoMatch(tCompact, (item.summary || []).join(" ") + " " + item.detail)) tokenScore += 2;
+        }
+
+        if (tokenScore === 0) {
+          return 0; // 모든 토큰이 매칭되어야 함 (AND 조건)
+        }
+        totalScore += tokenScore;
+      }
+
+      // 전체 붙여쓰기 보너스
+      if (compactFullQuery.length >= 2 && (titleCompact.includes(compactFullQuery) || keywordsCompact.includes(compactFullQuery))) {
+        totalScore += 5;
+      }
+
+      return totalScore;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function highlightText(text, rawQuery) {
+      const safe = escapeHtml(text);
+      const tokens = rawQuery.trim().split(/\s+/).filter(t => t.length >= 1);
+      if (!tokens.length) return safe;
+
+      const escapedTokens = tokens
+        .map(t => escapeHtml(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+        .sort((a, b) => b.length - a.length);
+
+      try {
+        const regex = new RegExp(`(${escapedTokens.join("|")})`, "gi");
+        return safe.replace(regex, '<mark class="hl">$1</mark>');
+      } catch {
+        return safe;
+      }
+    }
+
+    function showToast(message = "복사되었습니다") {
+      toastTextEl.textContent = message;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    async function copyToClipboard(text, successMsg = "복사되었습니다") {
+      if (!text) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+          return;
+        }
+      } catch {
+        // file:// 환경 등에서 실패 시 fallback 진행
+      }
+
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch {
+        showToast("복사에 실패했습니다. 직접 선택해 복사해주세요.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getFilteredItems() {
+      const scored = [];
+      for (const item of FAQ_DATA) {
+        // 갤러리 뷰: 이미지가 포함된 항목만 표시
+        if (state.view === "gallery") {
+          const hasImage = Boolean(item.imageUrl && item.imageUrl.trim());
+          if (!hasImage) continue;
+        }
+
+        if (state.category && item.category !== state.category) {
+          continue;
+        }
+
+        const score = scoreItem(item, state.query);
+        if (score > 0) {
+          scored.push({ item, score });
+        }
+      }
+
+      if (state.query.trim()) {
+        scored.sort((a, b) => b.score - a.score);
+      }
+      return scored.map(entry => entry.item);
+    }
+
+    function renderCategoryBar(isLanding = false) {
+      if (!isLanding) {
+        categoryBar.innerHTML = "";
+        return;
+      }
+
+      categoryBar.innerHTML = CATEGORIES.map(cat => `
+        <button
+          type="button"
+          class="cat-chip"
+          data-category="${escapeHtml(cat)}"
+          aria-pressed="false"
+        >
+          <span>${escapeHtml(cat)}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderEmptyState() {
+      contentContainer.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </div>
+          <p class="empty-msg">
+            일치하는 자료가 없습니다.<br/>
+            다른 키워드(예: 팁, 원리, 사진)로 검색해 보세요.
+          </p>
+          <button type="button" class="btn-reset-main" id="emptyResetBtn">검색 · 필터 초기화</button>
+        </div>
+      `;
+      document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
+    }
+
+    function renderListView(items) {
+      if (!items.length) {
+        renderEmptyState();
+        return;
+      }
+
+      const listHtml = items.map(item => {
+        const summaryHtml = (item.summary || []).slice(0, 3).map(line =>
+          `<li>${highlightText(line, state.query)}</li>`
+        ).join("");
+
+        return `
+          <article class="faq-card" data-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="${escapeHtml(item.title)} 상세 보기">
+            <div class="card-badges">
+              <span class="badge badge-category">#${escapeHtml(item.category)}</span>
+              ${item.imageUrl ? `<span class="badge badge-media">이미지</span>` : ""}
+              ${item.mediaUrl ? `<span class="badge badge-media">영상/자료</span>` : ""}
+            </div>
+
+            <h2 class="card-title">${highlightText(item.title, state.query)}</h2>
+
+            <ul class="card-summary">
+              ${summaryHtml}
+            </ul>
+
+            <div class="card-footer">
+              <span class="card-more-hint">
+                자세히 보기
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+              </span>
+              <button type="button" class="btn-card-copy" data-copy-id="${escapeHtml(item.id)}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                카톡용 문구 복사
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      contentContainer.innerHTML = `<div class="card-list">${listHtml}</div>`;
+    }
+
+    function renderGalleryView(items) {
+      if (!items.length) {
+        renderEmptyState();
+        return;
+      }
+
+      const gridHtml = items.map(item => {
+        const imgSrc = item.imageUrl || "";
+        return `
+          <article class="gallery-card" data-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="${escapeHtml(item.title)} 이미지 크게 보기">
+            <div class="gallery-thumb-wrap">
+              ${imgSrc
+                ? `<img class="gallery-thumb" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
+                : `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#94A3B8;font-size:12px;">이미지 준비중</div>`
+              }
+              <span class="gallery-badge-float">${escapeHtml(item.category)}</span>
+            </div>
+            <div class="gallery-body">
+              <h3 class="gallery-title">${highlightText(item.title, state.query)}</h3>
+              <span class="gallery-sub">터치해서 이미지 · 설명 보기 →</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      contentContainer.innerHTML = `<div class="gallery-grid">${gridHtml}</div>`;
+    }
+
+    function render() {
+      totalBadge.textContent = `총 ${FAQ_DATA.length}건`;
+      clearSearchBtn.classList.toggle("visible", searchInput.value.length > 0);
+
+      tabSearchView.setAttribute("aria-selected", String(state.view === "list"));
+      tabGalleryView.setAttribute("aria-selected", String(state.view === "gallery"));
+
+      const isLanding = state.view === "list" && state.query.trim() === "" && !state.category;
+      stickyControls.classList.toggle("is-landing", isLanding);
+      mainContent.classList.toggle("is-hidden", isLanding);
+
+      renderCategoryBar(isLanding);
+      if (isLanding) {
+        contentContainer.innerHTML = "";
+        return;
+      }
+
+      const items = getFilteredItems();
+
+      const hasFilter = state.query.trim() !== "" || state.category !== "";
+      resetFilterLink.style.display = hasFilter ? "inline-block" : "none";
+
+      if (state.view === "gallery") {
+        resultSummaryText.textContent = state.category
+          ? `${state.category} 이미지 ${items.length}건`
+          : `이미지 자료 ${items.length}건`;
+        renderGalleryView(items);
+      } else {
+        resultSummaryText.textContent = state.category
+          ? `${state.category} ${items.length}건`
+          : `검색 결과 ${items.length}건`;
+        renderListView(items);
+      }
+    }
+
+    function openModal(itemId) {
+      const item = FAQ_DATA.find(x => x.id === itemId);
+      if (!item) return;
+
+      modalBadges.innerHTML = `
+        <span class="badge badge-category">#${escapeHtml(item.category)}</span>
+        <span class="badge badge-media">${escapeHtml(item.id)}</span>
+      `;
+
+      modalTitle.textContent = item.title;
+
+      const summaryLis = (item.summary || []).map(line =>
+        `<li>${escapeHtml(line)}</li>`
+      ).join("");
+
+      let bodyHtml = "";
+
+      bodyHtml += `
+        <div>
+          <p class="modal-section-label">핵심 3줄 요약</p>
+          <ul class="modal-summary-list">${summaryLis}</ul>
+        </div>
+        <div>
+          <p class="modal-section-label">상세 설명</p>
+          <p class="modal-detail-text">${escapeHtml(item.detail)}</p>
+        </div>
+      `;
+
+      if (item.imageUrl && item.imageUrl.trim()) {
+        const isDataUri = item.imageUrl.startsWith("data:");
+        bodyHtml += `
+          <div>
+            <p class="modal-section-label">제품 · 참고 이미지</p>
+            <div class="modal-image-box">
+              <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" />
+              <div class="modal-image-actions">
+                <span class="image-save-guide">💡 모바일에서는 이미지를 길게 눌러 사진첩에 저장할 수 있습니다.</span>
+                <div class="image-btn-row">
+                  <a class="btn-outline" href="${escapeHtml(item.imageUrl)}" download="${escapeHtml(item.id)}-endowiz.svg">
+                    이미지 저장
+                  </a>
+                  ${!isDataUri ? `
+                    <button type="button" class="btn-outline" id="copyImageUrlBtn">
+                      이미지 링크 복사
+                    </button>
+                  ` : `
+                    <button type="button" class="btn-outline" id="openImageTabBtn">
+                      크게 새 창 보기
+                    </button>
+                  `}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (item.mediaUrl && item.mediaUrl.trim()) {
+        bodyHtml += `
+          <div>
+            <p class="modal-section-label">영상 · 브로슈어 자료</p>
+            <a class="media-link-btn" href="${escapeHtml(item.mediaUrl)}" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+              영상 / 브로슈어 새 창으로 열기
+            </a>
+          </div>
+        `;
+      }
+
+      if (item.shareText && item.shareText.trim()) {
+        bodyHtml += `
+          <div class="share-preview-box">
+            <p class="modal-section-label" style="color:#92400E;">카톡 전송용 추천 문구 미리보기</p>
+            <p class="share-preview-text">${escapeHtml(item.shareText)}</p>
+          </div>
+        `;
+      }
+
+      modalBody.innerHTML = bodyHtml;
+      modalBody.scrollTop = 0;
+
+      // 이미지 부가 버튼 이벤트
+      const copyImageUrlBtn = document.getElementById("copyImageUrlBtn");
+      if (copyImageUrlBtn) {
+        copyImageUrlBtn.addEventListener("click", () => {
+          copyToClipboard(item.imageUrl, "이미지 링크가 복사되었습니다");
+        });
+      }
+      const openImageTabBtn = document.getElementById("openImageTabBtn");
+      if (openImageTabBtn) {
+        openImageTabBtn.addEventListener("click", () => {
+          const w = window.open("", "_blank");
+          if (w) {
+            w.opener = null;
+            w.document.open();
+            w.document.write(`<!DOCTYPE html><title>${escapeHtml(item.title)}</title><body style="margin:0;background:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${escapeHtml(item.imageUrl)}" style="max-width:100%;max-height:100vh;"/></body>`);
+            w.document.close();
+          }
+        });
+      }
+
+      // 하단 고정 액션 바
+      modalFooter.innerHTML = `
+        <button type="button" class="btn-modal-copy" id="modalCopyShareBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          카톡 문구 복사
+        </button>
+        <button type="button" class="btn-modal-close" id="modalCloseBottomBtn">닫기</button>
+      `;
+
+      document.getElementById("modalCopyShareBtn").addEventListener("click", () => {
+        const textToCopy = item.shareText && item.shareText.trim()
+          ? item.shareText
+          : `${item.title}\n${(item.summary || []).join("\n")}`;
+        copyToClipboard(textToCopy, "복사되었습니다");
+      });
+      document.getElementById("modalCloseBottomBtn").addEventListener("click", closeModal);
+
+      detailModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      detailModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function resetAllFilters() {
+      state.query = "";
+      state.category = "";
+      state.view = "list";
+      searchInput.value = "";
+      render();
+      searchInput.focus();
+    }
+
+    // Event Listeners
+    brandHomeBtn.addEventListener("click", resetAllFilters);
+    brandHomeBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        resetAllFilters();
+      }
+    });
+
+    searchInput.addEventListener("input", () => {
+      // 입력 중에는 첫 화면을 유지하고 지우기 버튼 표시만 갱신
+      clearSearchBtn.classList.toggle("visible", searchInput.value.length > 0);
+    });
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = searchInput.value.trim();
+      if (!q && !state.category && state.view === "list") {
+        showToast("검색할 키워드를 입력해 주세요");
+        searchInput.focus();
+        return;
+      }
+      state.query = q;
+      if (q) {
+        state.category = "";
+        logSearchKeyword(q);
+      }
+      render();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      if (state.query !== "") {
+        state.query = "";
+        render();
+      }
+      searchInput.focus();
+    });
+
+    resetFilterLink.addEventListener("click", resetAllFilters);
+
+    categoryBar.addEventListener("click", (e) => {
+      const chip = e.target.closest(".cat-chip");
+      if (!chip) return;
+      const clicked = chip.getAttribute("data-category") || "";
+      state.category = state.category === clicked ? "" : clicked;
+      render();
+    });
+
+    [tabSearchView, tabGalleryView].forEach(tab => {
+      tab.addEventListener("click", () => {
+        const nextView = tab.getAttribute("data-view");
+        if (nextView && nextView !== state.view) {
+          state.view = nextView;
+          render();
+        }
+      });
+    });
+
+    // 카드 클릭 및 카드 내 카톡 문구 복사 버튼 위임
+    contentContainer.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest("[data-copy-id]");
+      if (copyBtn) {
+        e.stopPropagation();
+        const id = copyBtn.getAttribute("data-copy-id");
+        const item = FAQ_DATA.find(x => x.id === id);
+        if (item) {
+          const textToCopy = item.shareText && item.shareText.trim()
+            ? item.shareText
+            : `${item.title}\n${(item.summary || []).join("\n")}`;
+          copyToClipboard(textToCopy, "복사되었습니다");
+        }
+        return;
+      }
+
+      const card = e.target.closest("[data-id]");
+      if (card) {
+        openModal(card.getAttribute("data-id"));
+      }
+    });
+
+    contentContainer.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const card = e.target.closest("[data-id]");
+        if (card) {
+          e.preventDefault();
+          openModal(card.getAttribute("data-id"));
+        }
+      }
+    });
+
+    modalCloseTopBtn.addEventListener("click", closeModal);
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) {
+        closeModal();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && detailModal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    // 다른 탭(관리자 페이지)에서 자료가 수정되면 즉시 반영
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY_FAQ) {
+        FAQ_DATA = loadFaqData();
+        render();
+      }
+    });
+
+    // 초기 렌더링
+    render();
+  </script>
+</body>
+</html>
